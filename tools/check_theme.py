@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check a Schemify ui.records theme against the schemify-theme rules. Stdlib only.
 
-Usage: check_theme.py [path/to/ui.records ...]   (default: ui/default-plugin/ui.records)
+Usage: check_theme.py [path/to/ui.records ...]   (default: tools/base-ui.records)
 Later files override earlier ones per (selector, prop), like D8 contributions. Exit 1 on any FAIL.
 """
 import re
@@ -168,7 +168,7 @@ def check_chrome(styles, other):
 
 
 def main():
-    paths = sys.argv[1:] or ["ui/default-plugin/ui.records"]
+    paths = sys.argv[1:] or ["tools/base-ui.records"]
     styles, other = parse(paths)
     assert styles, f"no style records in {paths}"
     for theme in ("dark", "light"):

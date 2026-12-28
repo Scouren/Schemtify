@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the theme gate on every scheme in themes/palettes.tsv over Schemify's base ui.records.
 
-Usage: gate.py <ui.records>
+Usage: gate.py [ui.records]   (default: base-ui.records beside this file)
 
 Exit 1 when any scheme fails a contrast or separation check. The accent budget is reported but
 not enforced: a ported theme keeps its original colours, and many of them are colourful by design.
@@ -43,4 +43,4 @@ def main(base):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "tools", "base-ui.records"))

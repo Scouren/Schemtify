@@ -381,8 +381,7 @@ You need Rust 1.95 with the `wasm32-unknown-unknown` target (`rust-toolchain.tom
 ```sh
 cargo test --release               # every scheme expands, every command id is unique
 ./build.sh                         # rebuilds schemify_themes.wasm (limit 200 KB); commit it with the change
-curl -fsSL -o ui.records https://raw.githubusercontent.com/Scouren/Schemify-Plugins/main/ui/default-plugin/ui.records
-python3 tools/gate.py ui.records   # every scheme must pass the theme gate over Schemify's base UI
+python3 tools/gate.py              # every scheme must pass the theme gate over Schemify's base UI (tools/base-ui.records)
 ```
 
 `tools/check_theme.py` and `themes/template.records` follow Schemify's own theme gate and Modern preset. When Schemify adds UI nodes, refresh both, then regenerate `themes/palettes.tsv` with the generator in `tools/` (its docstring names the source schemes; the pinned commit is in `tools/*.rev`).
