@@ -2,7 +2,7 @@
 
 # Schemify-Themes
 
-**15 themes, 115 colour schemes for the [Schemify](https://github.com/Scouren/Schemify-Releases) schematic editor.**<br>
+**15 themes, 115 colour schemes for the [Schemify](https://github.com/Scouren/Schemify) schematic editor.**<br>
 Each one recolours the editor's panels, dialogs and the schematic canvas. Pick one from **View → Themes**.
 
 <img src="screenshots/menu.png" alt="View → Themes in Schemify" width="820">
