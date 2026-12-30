@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions before 0.2.0 were not
 tagged; their entries are grouped by date.
 
+## 0.3.0 - 2026-12-30
+
+- Changed: the project is called Schemtify; it was Schemify-Themes. Old links lead here.
+- Added: 364 themes. All 116 of spicetify-themes are here, one more than before, and 363 that the
+  community published for Spicetify under a free licence, each with its author and licence in
+  `LICENSES.md`.
+- Changed: a theme is a file of colours (`config/themes/*.lua`) and no longer a WebAssembly plugin.
+  Nothing runs, the start costs nothing, and Schemify remembers the choice. Themes are named
+  `sleek-nord`, not `theme.sleek.nord`; take such a line out of your `init.lua` and set
+  `schemify.opt.theme = "sleek-nord"`.
+- Changed: made for the look Schemify has since its window was redrawn. Older versions of Schemify
+  cannot read this package: stay on 0.2.0 there.
+
 ## 0.2.0 - 2026-11-30
 
 - Changed: built on the SDK 2.0 (the Zig core behind its C ABI). The themes are the same.

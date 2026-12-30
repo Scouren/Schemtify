@@ -1,403 +1,487 @@
-<div align="center">
-
-# Schemify-Themes
-
-**15 themes, 115 colour schemes for the [Schemify](https://github.com/Scouren/Schemify) schematic editor.**<br>
-Each one recolours the editor's panels, dialogs and the schematic canvas. Pick one from **View → Themes**.
-
-<img src="screenshots/menu.png" alt="View → Themes in Schemify" width="820">
-
-[Install](#install) · [Themes](#themes) · [Gallery](#gallery) · [How it works](#how-it-works) · [Development](#development) · [License](#license)
-
-</div>
-
-## Install
-
-Install **schemify-themes** from the store (Plugins, Browse), or add it to your `~/.config/schemify/init.lua`:
-
-```lua
-schemify.pack.add {
-  { src = "https://github.com/Scouren/Schemify-Themes" },
-}
-```
-
-Run `schemify pack sync`, which clones the repository and installs the prebuilt `schemify_themes.wasm` it commits. The plugin needs no grants: it only contributes menu items, commands and styles.
-
-Then pick a scheme from **View → Themes → *theme* → *scheme***, or run its command (shown under each screenshot in the [gallery](#gallery)). **Schemify default** (`theme.off`) returns to the editor's own look.
-
-To use a local checkout instead, point `path` at it: `{ path = "~/src/Schemify-Themes" }`.
-
-### Keep a theme across restarts
-
-The plugin does not remember your choice. To start with a theme, load the plugin on that theme's command and run the command at startup:
-
-```lua
-schemify.pack.add {
-  { src = "https://github.com/Scouren/Schemify-Themes", lazy = { cmd = "theme.sleek.nord" } },
-}
-schemify.cmd("theme.sleek.nord")
-```
-
-## Themes
-
-Every command has the form `theme.<theme>.<scheme>`, lowercased, with anything that is not a letter or digit (spaces, dashes) turned into `_`. For example, Dribbblish's *nord-dark* is `theme.dribbblish.nord_dark`.
-
-<table>
-<tr><th>Theme</th><th>Preview</th><th>Schemes</th><th>Includes</th></tr>
-<tr>
-<td><a href="#blossom"><b>Blossom</b></a><br><sub>by <a href="https://github.com/Robatortas">Robatortas</a></sub></td>
-<td><a href="#blossom"><img src="screenshots/thumbs/blossom.dark.png" width="240" alt="Blossom"></a></td>
-<td align="center">1</td>
-<td>dark</td>
-</tr>
-<tr>
-<td><a href="#burntsienna"><b>BurntSienna</b></a><br><sub>by <a href="https://github.com/pjaspinski">pjaspinski</a></sub></td>
-<td><a href="#burntsienna"><img src="screenshots/thumbs/burntsienna.base.png" width="240" alt="BurntSienna"></a></td>
-<td align="center">1</td>
-<td>Base</td>
-</tr>
-<tr>
-<td><a href="#default"><b>Default</b></a><br><sub>by <a href="https://github.com/Blacksuan19">Blacksuan19</a></sub></td>
-<td><a href="#default"><img src="screenshots/thumbs/default.ocean.png" width="240" alt="Default"></a></td>
-<td align="center">1</td>
-<td>Ocean</td>
-</tr>
-<tr>
-<td><a href="#dreary"><b>Dreary</b></a><br><sub>by <a href="https://github.com/CharlieS1103">CharlieS1103</a></sub></td>
-<td><a href="#dreary"><img src="screenshots/thumbs/dreary.psycho.png" width="240" alt="Dreary"></a></td>
-<td align="center">6</td>
-<td>Psycho, Deeper, BIB, Mono, Golden, Graytone-Blue</td>
-</tr>
-<tr>
-<td><a href="#dribbblish"><b>Dribbblish</b></a><br><sub>by <a href="https://github.com/khanhas">khanhas</a>, <a href="https://github.com/harbassan">harbassan</a></sub></td>
-<td><a href="#dribbblish"><img src="screenshots/thumbs/dribbblish.base.png" width="240" alt="Dribbblish"></a></td>
-<td align="center">19</td>
-<td>base, white, dark, dracula, nord-light + 14 more</td>
-</tr>
-<tr>
-<td><a href="#flow"><b>Flow</b></a><br><sub>by <a href="https://github.com/ian-Liaozy">Ian Liao</a>, <a href="https://github.com/Ruixi-Zhang">Victoria Zhang</a>, <a href="https://github.com/yslDevelop">Yu Sung Lee</a>, <a href="https://github.com/alexcasieri30">Alex Casieri</a></sub></td>
-<td><a href="#flow"><img src="screenshots/thumbs/flow.pink.png" width="240" alt="Flow"></a></td>
-<td align="center">5</td>
-<td>Pink, Green, Silver, Violet, Ocean</td>
-</tr>
-<tr>
-<td><a href="#matte"><b>Matte</b></a><br><sub>by <a href="https://github.com/darkthemer">darkthemer</a></sub></td>
-<td><a href="#matte"><img src="screenshots/thumbs/matte.matte.png" width="240" alt="Matte"></a></td>
-<td align="center">10</td>
-<td>matte, periwinkle, periwinkle-dark, porcelain, rose-pine-moon + 5 more</td>
-</tr>
-<tr>
-<td><a href="#nightlight"><b>Nightlight</b></a></td>
-<td><a href="#nightlight"><img src="screenshots/thumbs/nightlight.nightlight_colors.png" width="240" alt="Nightlight"></a></td>
-<td align="center">1</td>
-<td>Nightlight Colors</td>
-</tr>
-<tr>
-<td><a href="#onepunch"><b>Onepunch</b></a><br><sub>by <a href="https://github.com/okarin001">okarin001</a></sub></td>
-<td><a href="#onepunch"><img src="screenshots/thumbs/onepunch.dark.png" width="240" alt="Onepunch"></a></td>
-<td align="center">3</td>
-<td>dark, light, legacy</td>
-</tr>
-<tr>
-<td><a href="#sharkblue"><b>SharkBlue</b></a><br><sub>by <a href="https://github.com/MrBiscuit921">Mr Biscuit</a></sub></td>
-<td><a href="#sharkblue"><img src="screenshots/thumbs/sharkblue.base.png" width="240" alt="SharkBlue"></a></td>
-<td align="center">1</td>
-<td>Base</td>
-</tr>
-<tr>
-<td><a href="#sleek"><b>Sleek</b></a><br><sub>by <a href="https://github.com/harbassan">harbassan</a></sub></td>
-<td><a href="#sleek"><img src="screenshots/thumbs/sleek.wealthy.png" width="240" alt="Sleek"></a></td>
-<td align="center">19</td>
-<td>Wealthy, Cherry, Coral, Deep, Greener + 14 more</td>
-</tr>
-<tr>
-<td><a href="#starrynight"><b>StarryNight</b></a><br><sub>by <a href="https://github.com/b-chen00">Brandon Chen</a>, <a href="https://github.com/laignelet16">Julissa Laignelet</a></sub></td>
-<td><a href="#starrynight"><img src="screenshots/thumbs/starrynight.base.png" width="240" alt="StarryNight"></a></td>
-<td align="center">7</td>
-<td>Base, Cotton-candy, Forest, Galaxy, Orange + 2 more</td>
-</tr>
-<tr>
-<td><a href="#turntable"><b>Turntable</b></a><br><sub>by <a href="https://github.com/grasonchan">Grason Chan</a></sub></td>
-<td><a href="#turntable"><img src="screenshots/thumbs/turntable.turntable.png" width="240" alt="Turntable"></a></td>
-<td align="center">1</td>
-<td>turntable</td>
-</tr>
-<tr>
-<td><a href="#ziro"><b>Ziro</b></a><br><sub>by <a href="https://github.com/schnensch0">schnensch0</a></sub></td>
-<td><a href="#ziro"><img src="screenshots/thumbs/ziro.blue_dark.png" width="240" alt="Ziro"></a></td>
-<td align="center">16</td>
-<td>blue-dark, blue-light, gray-dark, gray-light, green-dark + 11 more</td>
-</tr>
-<tr>
-<td><a href="#text"><b>text</b></a><br><sub>by <a href="https://github.com/darkthemer">darkthemer</a></sub></td>
-<td><a href="#text"><img src="screenshots/thumbs/text.spotify.png" width="240" alt="text"></a></td>
-<td align="center">24</td>
-<td>Spotify, CatppuccinMocha, Dracula, Gruvbox, Nord + 19 more</td>
-</tr>
-</table>
-
-
-## Gallery
-
-The first three schemes of each theme are shown. Expand **more** for the rest.
-
-### Blossom
-
-By [Robatortas](https://github.com/Robatortas).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/blossom.dark.png" width="300" alt="Blossom dark"><br><b>dark</b><br><code>theme.blossom.dark</code></td></tr>
-</table>
-
-### BurntSienna
-
-By [pjaspinski](https://github.com/pjaspinski).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/burntsienna.base.png" width="300" alt="BurntSienna Base"><br><b>Base</b><br><code>theme.burntsienna.base</code></td></tr>
-</table>
-
-### Default
-
-By [Blacksuan19](https://github.com/Blacksuan19).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/default.ocean.png" width="300" alt="Default Ocean"><br><b>Ocean</b><br><code>theme.default.ocean</code></td></tr>
-</table>
-
-### Dreary
-
-By [CharlieS1103](https://github.com/CharlieS1103).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/dreary.psycho.png" width="300" alt="Dreary Psycho"><br><b>Psycho</b><br><code>theme.dreary.psycho</code></td><td align="center"><img src="screenshots/thumbs/dreary.deeper.png" width="300" alt="Dreary Deeper"><br><b>Deeper</b><br><code>theme.dreary.deeper</code></td><td align="center"><img src="screenshots/thumbs/dreary.bib.png" width="300" alt="Dreary BIB"><br><b>BIB</b><br><code>theme.dreary.bib</code></td></tr>
-</table>
-
-<details>
-<summary>3 more</summary>
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/dreary.mono.png" width="300" alt="Dreary Mono"><br><b>Mono</b><br><code>theme.dreary.mono</code></td><td align="center"><img src="screenshots/thumbs/dreary.golden.png" width="300" alt="Dreary Golden"><br><b>Golden</b><br><code>theme.dreary.golden</code></td><td align="center"><img src="screenshots/thumbs/dreary.graytone_blue.png" width="300" alt="Dreary Graytone-Blue"><br><b>Graytone-Blue</b><br><code>theme.dreary.graytone_blue</code></td></tr>
-</table>
-
-</details>
-
-### Dribbblish
-
-By [khanhas](https://github.com/khanhas), [harbassan](https://github.com/harbassan).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/dribbblish.base.png" width="300" alt="Dribbblish base"><br><b>base</b><br><code>theme.dribbblish.base</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.white.png" width="300" alt="Dribbblish white"><br><b>white</b><br><code>theme.dribbblish.white</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.dark.png" width="300" alt="Dribbblish dark"><br><b>dark</b><br><code>theme.dribbblish.dark</code></td></tr>
-</table>
-
-<details>
-<summary>16 more</summary>
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/dribbblish.dracula.png" width="300" alt="Dribbblish dracula"><br><b>dracula</b><br><code>theme.dribbblish.dracula</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.nord_light.png" width="300" alt="Dribbblish nord-light"><br><b>nord-light</b><br><code>theme.dribbblish.nord_light</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.nord_dark.png" width="300" alt="Dribbblish nord-dark"><br><b>nord-dark</b><br><code>theme.dribbblish.nord_dark</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/dribbblish.purple.png" width="300" alt="Dribbblish purple"><br><b>purple</b><br><code>theme.dribbblish.purple</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.samurai.png" width="300" alt="Dribbblish samurai"><br><b>samurai</b><br><code>theme.dribbblish.samurai</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.beach_sunset.png" width="300" alt="Dribbblish beach-sunset"><br><b>beach-sunset</b><br><code>theme.dribbblish.beach_sunset</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/dribbblish.gruvbox.png" width="300" alt="Dribbblish gruvbox"><br><b>gruvbox</b><br><code>theme.dribbblish.gruvbox</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.gruvbox_material_dark.png" width="300" alt="Dribbblish gruvbox-material-dark"><br><b>gruvbox-material-dark</b><br><code>theme.dribbblish.gruvbox_material_dark</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.rosepine.png" width="300" alt="Dribbblish rosepine"><br><b>rosepine</b><br><code>theme.dribbblish.rosepine</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/dribbblish.lunar.png" width="300" alt="Dribbblish lunar"><br><b>lunar</b><br><code>theme.dribbblish.lunar</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.catppuccin_latte.png" width="300" alt="Dribbblish catppuccin-latte"><br><b>catppuccin-latte</b><br><code>theme.dribbblish.catppuccin_latte</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.catppuccin_frappe.png" width="300" alt="Dribbblish catppuccin-frappe"><br><b>catppuccin-frappe</b><br><code>theme.dribbblish.catppuccin_frappe</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/dribbblish.catppuccin_macchiato.png" width="300" alt="Dribbblish catppuccin-macchiato"><br><b>catppuccin-macchiato</b><br><code>theme.dribbblish.catppuccin_macchiato</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.catppuccin_mocha.png" width="300" alt="Dribbblish catppuccin-mocha"><br><b>catppuccin-mocha</b><br><code>theme.dribbblish.catppuccin_mocha</code></td><td align="center"><img src="screenshots/thumbs/dribbblish.tokyo_night.png" width="300" alt="Dribbblish tokyo-night"><br><b>tokyo-night</b><br><code>theme.dribbblish.tokyo_night</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/dribbblish.kanagawa.png" width="300" alt="Dribbblish kanagawa"><br><b>kanagawa</b><br><code>theme.dribbblish.kanagawa</code></td></tr>
-</table>
-
-</details>
-
-### Flow
-
-By [Ian Liao](https://github.com/ian-Liaozy), [Victoria Zhang](https://github.com/Ruixi-Zhang), [Yu Sung Lee](https://github.com/yslDevelop), [Alex Casieri](https://github.com/alexcasieri30).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/flow.pink.png" width="300" alt="Flow Pink"><br><b>Pink</b><br><code>theme.flow.pink</code></td><td align="center"><img src="screenshots/thumbs/flow.green.png" width="300" alt="Flow Green"><br><b>Green</b><br><code>theme.flow.green</code></td><td align="center"><img src="screenshots/thumbs/flow.silver.png" width="300" alt="Flow Silver"><br><b>Silver</b><br><code>theme.flow.silver</code></td></tr>
-</table>
-
-<details>
-<summary>2 more</summary>
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/flow.violet.png" width="300" alt="Flow Violet"><br><b>Violet</b><br><code>theme.flow.violet</code></td><td align="center"><img src="screenshots/thumbs/flow.ocean.png" width="300" alt="Flow Ocean"><br><b>Ocean</b><br><code>theme.flow.ocean</code></td></tr>
-</table>
-
-</details>
-
-### Matte
-
-By [darkthemer](https://github.com/darkthemer).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/matte.matte.png" width="300" alt="Matte matte"><br><b>matte</b><br><code>theme.matte.matte</code></td><td align="center"><img src="screenshots/thumbs/matte.periwinkle.png" width="300" alt="Matte periwinkle"><br><b>periwinkle</b><br><code>theme.matte.periwinkle</code></td><td align="center"><img src="screenshots/thumbs/matte.periwinkle_dark.png" width="300" alt="Matte periwinkle-dark"><br><b>periwinkle-dark</b><br><code>theme.matte.periwinkle_dark</code></td></tr>
-</table>
-
-<details>
-<summary>7 more</summary>
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/matte.porcelain.png" width="300" alt="Matte porcelain"><br><b>porcelain</b><br><code>theme.matte.porcelain</code></td><td align="center"><img src="screenshots/thumbs/matte.rose_pine_moon.png" width="300" alt="Matte rose-pine-moon"><br><b>rose-pine-moon</b><br><code>theme.matte.rose_pine_moon</code></td><td align="center"><img src="screenshots/thumbs/matte.gray_dark1.png" width="300" alt="Matte gray-dark1"><br><b>gray-dark1</b><br><code>theme.matte.gray_dark1</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/matte.gray_dark2.png" width="300" alt="Matte gray-dark2"><br><b>gray-dark2</b><br><code>theme.matte.gray_dark2</code></td><td align="center"><img src="screenshots/thumbs/matte.gray_dark3.png" width="300" alt="Matte gray-dark3"><br><b>gray-dark3</b><br><code>theme.matte.gray_dark3</code></td><td align="center"><img src="screenshots/thumbs/matte.gray.png" width="300" alt="Matte gray"><br><b>gray</b><br><code>theme.matte.gray</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/matte.gray_light.png" width="300" alt="Matte gray-light"><br><b>gray-light</b><br><code>theme.matte.gray_light</code></td></tr>
-</table>
-
-</details>
-
-### Nightlight
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/nightlight.nightlight_colors.png" width="300" alt="Nightlight Nightlight Colors"><br><b>Nightlight Colors</b><br><code>theme.nightlight.nightlight_colors</code></td></tr>
-</table>
-
-### Onepunch
-
-By [okarin001](https://github.com/okarin001).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/onepunch.dark.png" width="300" alt="Onepunch dark"><br><b>dark</b><br><code>theme.onepunch.dark</code></td><td align="center"><img src="screenshots/thumbs/onepunch.light.png" width="300" alt="Onepunch light"><br><b>light</b><br><code>theme.onepunch.light</code></td><td align="center"><img src="screenshots/thumbs/onepunch.legacy.png" width="300" alt="Onepunch legacy"><br><b>legacy</b><br><code>theme.onepunch.legacy</code></td></tr>
-</table>
-
-### SharkBlue
-
-By [Mr Biscuit](https://github.com/MrBiscuit921).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/sharkblue.base.png" width="300" alt="SharkBlue Base"><br><b>Base</b><br><code>theme.sharkblue.base</code></td></tr>
-</table>
-
-### Sleek
-
-By [harbassan](https://github.com/harbassan).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/sleek.wealthy.png" width="300" alt="Sleek Wealthy"><br><b>Wealthy</b><br><code>theme.sleek.wealthy</code></td><td align="center"><img src="screenshots/thumbs/sleek.cherry.png" width="300" alt="Sleek Cherry"><br><b>Cherry</b><br><code>theme.sleek.cherry</code></td><td align="center"><img src="screenshots/thumbs/sleek.coral.png" width="300" alt="Sleek Coral"><br><b>Coral</b><br><code>theme.sleek.coral</code></td></tr>
-</table>
-
-<details>
-<summary>16 more</summary>
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/sleek.deep.png" width="300" alt="Sleek Deep"><br><b>Deep</b><br><code>theme.sleek.deep</code></td><td align="center"><img src="screenshots/thumbs/sleek.greener.png" width="300" alt="Sleek Greener"><br><b>Greener</b><br><code>theme.sleek.greener</code></td><td align="center"><img src="screenshots/thumbs/sleek.deeper.png" width="300" alt="Sleek Deeper"><br><b>Deeper</b><br><code>theme.sleek.deeper</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/sleek.psycho.png" width="300" alt="Sleek Psycho"><br><b>Psycho</b><br><code>theme.sleek.psycho</code></td><td align="center"><img src="screenshots/thumbs/sleek.ultrablack.png" width="300" alt="Sleek UltraBlack"><br><b>UltraBlack</b><br><code>theme.sleek.ultrablack</code></td><td align="center"><img src="screenshots/thumbs/sleek.nord.png" width="300" alt="Sleek Nord"><br><b>Nord</b><br><code>theme.sleek.nord</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/sleek.futura.png" width="300" alt="Sleek Futura"><br><b>Futura</b><br><code>theme.sleek.futura</code></td><td align="center"><img src="screenshots/thumbs/sleek.elementary.png" width="300" alt="Sleek Elementary"><br><b>Elementary</b><br><code>theme.sleek.elementary</code></td><td align="center"><img src="screenshots/thumbs/sleek.bladerunner.png" width="300" alt="Sleek BladeRunner"><br><b>BladeRunner</b><br><code>theme.sleek.bladerunner</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/sleek.dracula.png" width="300" alt="Sleek Dracula"><br><b>Dracula</b><br><code>theme.sleek.dracula</code></td><td align="center"><img src="screenshots/thumbs/sleek.vantablack.png" width="300" alt="Sleek VantaBlack"><br><b>VantaBlack</b><br><code>theme.sleek.vantablack</code></td><td align="center"><img src="screenshots/thumbs/sleek.rosepine.png" width="300" alt="Sleek RosePine"><br><b>RosePine</b><br><code>theme.sleek.rosepine</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/sleek.eldritch.png" width="300" alt="Sleek Eldritch"><br><b>Eldritch</b><br><code>theme.sleek.eldritch</code></td><td align="center"><img src="screenshots/thumbs/sleek.catppuccin.png" width="300" alt="Sleek Catppuccin"><br><b>Catppuccin</b><br><code>theme.sleek.catppuccin</code></td><td align="center"><img src="screenshots/thumbs/sleek.ayudark.png" width="300" alt="Sleek AyuDark"><br><b>AyuDark</b><br><code>theme.sleek.ayudark</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/sleek.tokyonight.png" width="300" alt="Sleek TokyoNight"><br><b>TokyoNight</b><br><code>theme.sleek.tokyonight</code></td></tr>
-</table>
-
-</details>
-
-### StarryNight
-
-By [Brandon Chen](https://github.com/b-chen00), [Julissa Laignelet](https://github.com/laignelet16).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/starrynight.base.png" width="300" alt="StarryNight Base"><br><b>Base</b><br><code>theme.starrynight.base</code></td><td align="center"><img src="screenshots/thumbs/starrynight.cotton_candy.png" width="300" alt="StarryNight Cotton-candy"><br><b>Cotton-candy</b><br><code>theme.starrynight.cotton_candy</code></td><td align="center"><img src="screenshots/thumbs/starrynight.forest.png" width="300" alt="StarryNight Forest"><br><b>Forest</b><br><code>theme.starrynight.forest</code></td></tr>
-</table>
-
-<details>
-<summary>4 more</summary>
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/starrynight.galaxy.png" width="300" alt="StarryNight Galaxy"><br><b>Galaxy</b><br><code>theme.starrynight.galaxy</code></td><td align="center"><img src="screenshots/thumbs/starrynight.orange.png" width="300" alt="StarryNight Orange"><br><b>Orange</b><br><code>theme.starrynight.orange</code></td><td align="center"><img src="screenshots/thumbs/starrynight.sky.png" width="300" alt="StarryNight Sky"><br><b>Sky</b><br><code>theme.starrynight.sky</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/starrynight.sunrise.png" width="300" alt="StarryNight Sunrise"><br><b>Sunrise</b><br><code>theme.starrynight.sunrise</code></td></tr>
-</table>
-
-</details>
-
-### Turntable
-
-By [Grason Chan](https://github.com/grasonchan).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/turntable.turntable.png" width="300" alt="Turntable turntable"><br><b>turntable</b><br><code>theme.turntable.turntable</code></td></tr>
-</table>
-
-### Ziro
-
-By [schnensch0](https://github.com/schnensch0).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/ziro.blue_dark.png" width="300" alt="Ziro blue-dark"><br><b>blue-dark</b><br><code>theme.ziro.blue_dark</code></td><td align="center"><img src="screenshots/thumbs/ziro.blue_light.png" width="300" alt="Ziro blue-light"><br><b>blue-light</b><br><code>theme.ziro.blue_light</code></td><td align="center"><img src="screenshots/thumbs/ziro.gray_dark.png" width="300" alt="Ziro gray-dark"><br><b>gray-dark</b><br><code>theme.ziro.gray_dark</code></td></tr>
-</table>
-
-<details>
-<summary>13 more</summary>
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/ziro.gray_light.png" width="300" alt="Ziro gray-light"><br><b>gray-light</b><br><code>theme.ziro.gray_light</code></td><td align="center"><img src="screenshots/thumbs/ziro.green_dark.png" width="300" alt="Ziro green-dark"><br><b>green-dark</b><br><code>theme.ziro.green_dark</code></td><td align="center"><img src="screenshots/thumbs/ziro.green_light.png" width="300" alt="Ziro green-light"><br><b>green-light</b><br><code>theme.ziro.green_light</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/ziro.orange_dark.png" width="300" alt="Ziro orange-dark"><br><b>orange-dark</b><br><code>theme.ziro.orange_dark</code></td><td align="center"><img src="screenshots/thumbs/ziro.orange_light.png" width="300" alt="Ziro orange-light"><br><b>orange-light</b><br><code>theme.ziro.orange_light</code></td><td align="center"><img src="screenshots/thumbs/ziro.purple_dark.png" width="300" alt="Ziro purple-dark"><br><b>purple-dark</b><br><code>theme.ziro.purple_dark</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/ziro.purple_light.png" width="300" alt="Ziro purple-light"><br><b>purple-light</b><br><code>theme.ziro.purple_light</code></td><td align="center"><img src="screenshots/thumbs/ziro.red_dark.png" width="300" alt="Ziro red-dark"><br><b>red-dark</b><br><code>theme.ziro.red_dark</code></td><td align="center"><img src="screenshots/thumbs/ziro.red_light.png" width="300" alt="Ziro red-light"><br><b>red-light</b><br><code>theme.ziro.red_light</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/ziro.rose_pine.png" width="300" alt="Ziro rose-pine"><br><b>rose-pine</b><br><code>theme.ziro.rose_pine</code></td><td align="center"><img src="screenshots/thumbs/ziro.rose_pine_moon.png" width="300" alt="Ziro rose-pine-moon"><br><b>rose-pine-moon</b><br><code>theme.ziro.rose_pine_moon</code></td><td align="center"><img src="screenshots/thumbs/ziro.rose_pine_dawn.png" width="300" alt="Ziro rose-pine-dawn"><br><b>rose-pine-dawn</b><br><code>theme.ziro.rose_pine_dawn</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/ziro.tokyo_night.png" width="300" alt="Ziro tokyo-night"><br><b>tokyo-night</b><br><code>theme.ziro.tokyo_night</code></td></tr>
-</table>
-
-</details>
-
-### text
-
-By [darkthemer](https://github.com/darkthemer).
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/text.spotify.png" width="300" alt="text Spotify"><br><b>Spotify</b><br><code>theme.text.spotify</code></td><td align="center"><img src="screenshots/thumbs/text.spicetify.png" width="300" alt="text Spicetify"><br><b>Spicetify</b><br><code>theme.text.spicetify</code></td><td align="center"><img src="screenshots/thumbs/text.catppuccinmocha.png" width="300" alt="text CatppuccinMocha"><br><b>CatppuccinMocha</b><br><code>theme.text.catppuccinmocha</code></td></tr>
-</table>
-
-<details>
-<summary>21 more</summary>
-
-<table>
-<tr><td align="center"><img src="screenshots/thumbs/text.catppuccinmacchiato.png" width="300" alt="text CatppuccinMacchiato"><br><b>CatppuccinMacchiato</b><br><code>theme.text.catppuccinmacchiato</code></td><td align="center"><img src="screenshots/thumbs/text.catppuccinlatte.png" width="300" alt="text CatppuccinLatte"><br><b>CatppuccinLatte</b><br><code>theme.text.catppuccinlatte</code></td><td align="center"><img src="screenshots/thumbs/text.dracula.png" width="300" alt="text Dracula"><br><b>Dracula</b><br><code>theme.text.dracula</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/text.gruvbox.png" width="300" alt="text Gruvbox"><br><b>Gruvbox</b><br><code>theme.text.gruvbox</code></td><td align="center"><img src="screenshots/thumbs/text.gruvboxhard.png" width="300" alt="text GruvboxHard"><br><b>GruvboxHard</b><br><code>theme.text.gruvboxhard</code></td><td align="center"><img src="screenshots/thumbs/text.kanagawa.png" width="300" alt="text Kanagawa"><br><b>Kanagawa</b><br><code>theme.text.kanagawa</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/text.nord.png" width="300" alt="text Nord"><br><b>Nord</b><br><code>theme.text.nord</code></td><td align="center"><img src="screenshots/thumbs/text.rigel.png" width="300" alt="text Rigel"><br><b>Rigel</b><br><code>theme.text.rigel</code></td><td align="center"><img src="screenshots/thumbs/text.rosepine.png" width="300" alt="text RosePine"><br><b>RosePine</b><br><code>theme.text.rosepine</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/text.rosepinemoon.png" width="300" alt="text RosePineMoon"><br><b>RosePineMoon</b><br><code>theme.text.rosepinemoon</code></td><td align="center"><img src="screenshots/thumbs/text.rosepinedawn.png" width="300" alt="text RosePineDawn"><br><b>RosePineDawn</b><br><code>theme.text.rosepinedawn</code></td><td align="center"><img src="screenshots/thumbs/text.solarized.png" width="300" alt="text Solarized"><br><b>Solarized</b><br><code>theme.text.solarized</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/text.tokyonight.png" width="300" alt="text TokyoNight"><br><b>TokyoNight</b><br><code>theme.text.tokyonight</code></td><td align="center"><img src="screenshots/thumbs/text.tokyonightstorm.png" width="300" alt="text TokyoNightStorm"><br><b>TokyoNightStorm</b><br><code>theme.text.tokyonightstorm</code></td><td align="center"><img src="screenshots/thumbs/text.forestgreen.png" width="300" alt="text ForestGreen"><br><b>ForestGreen</b><br><code>theme.text.forestgreen</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/text.everforestdarkhard.png" width="300" alt="text EverforestDarkHard"><br><b>EverforestDarkHard</b><br><code>theme.text.everforestdarkhard</code></td><td align="center"><img src="screenshots/thumbs/text.everforestdarkmedium.png" width="300" alt="text EverforestDarkMedium"><br><b>EverforestDarkMedium</b><br><code>theme.text.everforestdarkmedium</code></td><td align="center"><img src="screenshots/thumbs/text.everforestdarksoft.png" width="300" alt="text EverforestDarkSoft"><br><b>EverforestDarkSoft</b><br><code>theme.text.everforestdarksoft</code></td></tr>
-<tr><td align="center"><img src="screenshots/thumbs/text.flexokilight.png" width="300" alt="text FlexokiLight"><br><b>FlexokiLight</b><br><code>theme.text.flexokilight</code></td><td align="center"><img src="screenshots/thumbs/text.flexokidark.png" width="300" alt="text FlexokiDark"><br><b>FlexokiDark</b><br><code>theme.text.flexokidark</code></td><td align="center"><img src="screenshots/thumbs/text.bloodmoon.png" width="300" alt="text BloodMoon"><br><b>BloodMoon</b><br><code>theme.text.bloodmoon</code></td></tr>
-</table>
-
-</details>
-
-## How it works
-
-Each source scheme is a small set of named colours: background, sidebar, card, text, subtext, accent, and so on. The generator maps them onto the roles of Schemify's Modern preset ([`themes/template.records`](themes/template.records)):
-
-- Panels and cards keep the scheme's own surfaces, text and accent.
-- The canvas uses the scheme's background, its accent for wires, its text for labels, and a second scheme colour for symbols.
-- The result is one row of [`themes/palettes.tsv`](themes/palettes.tsv).
-
-Every scheme then has to pass Schemify's theme gate ([`tools/check_theme.py`](tools/check_theme.py)):
-
-| Check | Requirement |
-|---|---|
-| Contrast | WCAG contrast for canvas layers and chrome text |
-| Grid | Visible, but dimmer than the circuit |
-| Net highlights | Distinct under deuteranopia and protanopia |
-
-When a colour misses a threshold, the generator moves it toward white or black until it passes, so its hue stays the theme's. When a surface makes the scheme's text unreadable, the surface moves back toward the background instead. When Modern's highlight set clashes with a background, a greedy search picks a new set. The gate's two-accent budget is reported but not enforced, because many of these themes are colourful by design.
-
-The plugin embeds the template and the palette table (about 100 KB of wasm) and fills in the chosen scheme at run time.
-
-## Development
-
-You need Rust 1.95 with the `wasm32-unknown-unknown` target (`rust-toolchain.toml` pins it for rustup) and Python 3.
-
-```sh
-cargo test --release               # every scheme expands, every command id is unique
-./build.sh                         # rebuilds schemify_themes.wasm (limit 200 KB); commit it with the change
-python3 tools/gate.py              # every scheme must pass the theme gate over Schemify's base UI (tools/base-ui.records)
-```
-
-`tools/check_theme.py` and `themes/template.records` follow Schemify's own theme gate and Modern preset. When Schemify adds UI nodes, refresh both, then regenerate `themes/palettes.tsv` with the generator in `tools/` (its docstring names the source schemes; the pinned commit is in `tools/*.rev`).
-
-To check the plugin in the editor without a window, use a project whose init file adds this checkout (`schemify.pack.add { { path = "<checkout>" } }`) and run a theme command with a development build of Schemify: `schemify cmd --trust <project> theme.sleek.nord` exits 0, and an unknown scheme exits 2.
-
-To regenerate the screenshots, copy [`tools/shots.rs`](tools/shots.rs) into a Schemify checkout as `crates/view/app/tests/theme_shots.rs`, then make `Session::open_with` public in `tests/common/mod.rs`. Then run:
-
-```sh
-THEMES_DIR=$PWD cargo test -p schemify-app --test theme_shots
-```
-
-This loads the built plugin through the real editor, applies every scheme, checks that the canvas shows that scheme's background, and writes the PNGs. Downscale them into `screenshots/thumbs/` (640 px wide). The screenshots predate the store and chat panels.
-
-See [CHANGELOG.md](CHANGELOG.md) for what changed.
-
-## License
-
-MIT. See [LICENSE](LICENSE), which also carries the notice for the colour schemes. Each theme's authors are credited in the [gallery](#gallery).
+# Every theme
+
+479 themes, 397 dark and 82 light.
+
+![Every theme as a small window](gallery.svg)
+
+| Theme | Kind | From |
+|---|---|---|
+| `ambient-cyber` | dark | [xsheel/spicetify-ambient-cyber](https://github.com/xsheel/spicetify-ambient-cyber) |
+| `ambient-glass-base` | dark | [eroxmerox/AmbientGlass](https://github.com/eroxmerox/AmbientGlass) |
+| `amoled-compact` | dark | [wlofa/amoled-compact](https://github.com/wlofa/amoled-compact) |
+| `amoled-compact-amber` | dark | [wlofa/amoled-compact](https://github.com/wlofa/amoled-compact) |
+| `apex-telemetry` | dark | [willmakesrandomshit/ApexTelemetry](https://github.com/willmakesrandomshit/ApexTelemetry) |
+| `apex-telemetry-night-race` | dark | [willmakesrandomshit/ApexTelemetry](https://github.com/willmakesrandomshit/ApexTelemetry) |
+| `apex-telemetry-papaya` | dark | [willmakesrandomshit/ApexTelemetry](https://github.com/willmakesrandomshit/ApexTelemetry) |
+| `aura-glass` | dark | [musicallyivan/AuraGlass](https://github.com/musicallyivan/AuraGlass) |
+| `aura-glass-emerald-mist` | dark | [musicallyivan/AuraGlass](https://github.com/musicallyivan/AuraGlass) |
+| `aura-glass-frost-cyan` | dark | [musicallyivan/AuraGlass](https://github.com/musicallyivan/AuraGlass) |
+| `aura-glass-noche` | dark | [issacleral/aura-glass-spicetify](https://github.com/issacleral/aura-glass-spicetify) |
+| `aura-glass-rose-quartz` | dark | [musicallyivan/AuraGlass](https://github.com/musicallyivan/AuraGlass) |
+| `auraloom-cupid` | light | [furkantecir/Auraloom](https://github.com/furkantecir/Auraloom) |
+| `auraloom-neumorphic` | light | [furkantecir/Auraloom](https://github.com/furkantecir/Auraloom) |
+| `auraloom-vinyl` | light | [furkantecir/Auraloom](https://github.com/furkantecir/Auraloom) |
+| `batcave` | dark | [MAhmadAzhar10/spicetify-batcave](https://github.com/MAhmadAzhar10/spicetify-batcave) |
+| `behbahans-night` | dark | [Acid-hastam/Behbahans_night](https://github.com/Acid-hastam/Behbahans_night) |
+| `better-bloom-biscuit` | dark | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `better-bloom-coffee` | dark | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `better-bloom-comfy` | dark | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `better-bloom-dark` | dark | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `better-bloom-dark-fluent` | dark | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `better-bloom-dark.2` | dark | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `better-bloom-darkgreen` | dark | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `better-bloom-greenland` | dark | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `better-bloom-light` | light | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `better-bloom-midnight-catppuccin` | dark | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `better-bloom-violet` | dark | [sanoojes/better-bloom](https://github.com/sanoojes/better-bloom) |
+| `bloom-coffee` | dark | [nimsandu/spicetify-bloom](https://github.com/nimsandu/spicetify-bloom) |
+| `bloom-comfy` | dark | [nimsandu/spicetify-bloom](https://github.com/nimsandu/spicetify-bloom) |
+| `bloom-dark` | dark | [nimsandu/spicetify-bloom](https://github.com/nimsandu/spicetify-bloom) |
+| `bloom-dark-fluent` | dark | [nimsandu/spicetify-bloom](https://github.com/nimsandu/spicetify-bloom) |
+| `bloom-darkgreen` | dark | [nimsandu/spicetify-bloom](https://github.com/nimsandu/spicetify-bloom) |
+| `bloom-darkmono` | dark | [nimsandu/spicetify-bloom](https://github.com/nimsandu/spicetify-bloom) |
+| `bloom-light` | light | [nimsandu/spicetify-bloom](https://github.com/nimsandu/spicetify-bloom) |
+| `bloom-violet` | dark | [nimsandu/spicetify-bloom](https://github.com/nimsandu/spicetify-bloom) |
+| `blossom` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `blue-maniac-base` | dark | [pedro-seis/blue-maniac](https://github.com/pedro-seis/blue-maniac) |
+| `blue-maniac-electric` | dark | [pedro-seis/blue-maniac](https://github.com/pedro-seis/blue-maniac) |
+| `blue-maniac-neon` | dark | [pedro-seis/blue-maniac](https://github.com/pedro-seis/blue-maniac) |
+| `blue-maniac-turquoise` | dark | [pedro-seis/blue-maniac](https://github.com/pedro-seis/blue-maniac) |
+| `blue-maniac-ultra` | dark | [pedro-seis/blue-maniac](https://github.com/pedro-seis/blue-maniac) |
+| `buhhhrandon-void` | dark | [buhhhrandon/void-spicetify](https://github.com/buhhhrandon/void-spicetify) |
+| `burnt-sienna` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `calma` | dark | [ell1zv4/calma-spicetify](https://github.com/ell1zv4/calma-spicetify) |
+| `catppuccin-frappe` | dark | [catppuccin/spicetify](https://github.com/catppuccin/spicetify) |
+| `catppuccin-latte` | light | [catppuccin/spicetify](https://github.com/catppuccin/spicetify) |
+| `catppuccin-macchiato` | dark | [catppuccin/spicetify](https://github.com/catppuccin/spicetify) |
+| `catppuccin-mocha` | dark | [catppuccin/spicetify](https://github.com/catppuccin/spicetify) |
+| `catthode` | dark | [catthode/spicetify](https://github.com/catthode/spicetify) |
+| `chroma-glass-dark` | dark | [STRXDEV-hub/ChromaGlass](https://github.com/STRXDEV-hub/ChromaGlass) |
+| `chroma-glass-minimal` | dark | [STRXDEV-hub/ChromaGlass](https://github.com/STRXDEV-hub/ChromaGlass) |
+| `cleanest` | dark | [Alex-Scuf/Cleanest](https://github.com/Alex-Scuf/Cleanest) |
+| `colorful-base` | dark | [sanoojes/spicetify-colorful](https://github.com/sanoojes/spicetify-colorful) |
+| `colorful-biscuit` | dark | [sanoojes/spicetify-colorful](https://github.com/sanoojes/spicetify-colorful) |
+| `colorful-gin24` | dark | [sanoojes/spicetify-colorful](https://github.com/sanoojes/spicetify-colorful) |
+| `colorful-greenland` | dark | [sanoojes/spicetify-colorful](https://github.com/sanoojes/spicetify-colorful) |
+| `colorful-lunar` | dark | [sanoojes/spicetify-colorful](https://github.com/sanoojes/spicetify-colorful) |
+| `colorful-midnight-catppuccin` | dark | [sanoojes/spicetify-colorful](https://github.com/sanoojes/spicetify-colorful) |
+| `colorful-pichu` | dark | [sanoojes/spicetify-colorful](https://github.com/sanoojes/spicetify-colorful) |
+| `colorful-samurai` | dark | [sanoojes/spicetify-colorful](https://github.com/sanoojes/spicetify-colorful) |
+| `colorful-synthwave84` | dark | [sanoojes/spicetify-colorful](https://github.com/sanoojes/spicetify-colorful) |
+| `comfy` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-catppuccin-frappe` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-catppuccin-latte` | light | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-catppuccin-macchiato` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-catppuccin-mocha` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-deep` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-everforest` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-forest` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-hikari` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-houjicha` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-kanagawa` | light | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-kitty` | light | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-lunar` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-mono` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-neon` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-nord` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-rose-pine` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-rose-pine-dawn` | light | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-rose-pine-moon` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-sakura` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-spotify` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-sunset` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-vaporwave` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-velvet` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `comfy-yami` | dark | [Comfy-Themes/Spicetify](https://github.com/Comfy-Themes/Spicetify) |
+| `coquette-base` | light | [pedro-seis/coquette](https://github.com/pedro-seis/coquette) |
+| `coquette-cherry` | light | [pedro-seis/coquette](https://github.com/pedro-seis/coquette) |
+| `coquette-lilac` | light | [pedro-seis/coquette](https://github.com/pedro-seis/coquette) |
+| `coquette-ribbon` | light | [pedro-seis/coquette](https://github.com/pedro-seis/coquette) |
+| `coquette-sage` | light | [pedro-seis/coquette](https://github.com/pedro-seis/coquette) |
+| `cosmic-violet` | dark | [Masatoooo/spicetify-cosmic-violet](https://github.com/Masatoooo/spicetify-cosmic-violet) |
+| `cupertino` | dark | [1osamma/spicetify-cupertino](https://github.com/1osamma/spicetify-cupertino) |
+| `daksh2k-base-purple` | dark | [daksh2k/Spicetify-stuff](https://github.com/daksh2k/Spicetify-stuff) |
+| `daksh2k-futura` | dark | [daksh2k/Spicetify-stuff](https://github.com/daksh2k/Spicetify-stuff) |
+| `daksh2k-nord-blue` | dark | [daksh2k/Spicetify-stuff](https://github.com/daksh2k/Spicetify-stuff) |
+| `daksh2k-nord-pink` | dark | [daksh2k/Spicetify-stuff](https://github.com/daksh2k/Spicetify-stuff) |
+| `daksh2k-nord-purp` | dark | [daksh2k/Spicetify-stuff](https://github.com/daksh2k/Spicetify-stuff) |
+| `darkened` | dark | [misspent/Spicetify-Darkened](https://github.com/misspent/Spicetify-Darkened) |
+| `default-ocean` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `doppo` | dark | [kikobin/doppo](https://github.com/kikobin/doppo) |
+| `doppo-fog` | dark | [kikobin/doppo](https://github.com/kikobin/doppo) |
+| `dracula` | dark | [clementwzk/Dracula-Spicetify](https://github.com/clementwzk/Dracula-Spicetify) |
+| `dreary-bib` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dreary-deeper` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dreary-golden` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dreary-graytone-blue` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dreary-mono` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dreary-psycho` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-base` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-beach-sunset` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-catppuccin-frappe` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-catppuccin-latte` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-catppuccin-macchiato` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-catppuccin-mocha` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-dracula` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-dynamic-base` | dark | [JulienMaille/dribbblish-dynamic-theme](https://github.com/JulienMaille/dribbblish-dynamic-theme) |
+| `dribbblish-dynamic-no-bkgrd` | dark | [JulienMaille/dribbblish-dynamic-theme](https://github.com/JulienMaille/dribbblish-dynamic-theme) |
+| `dribbblish-gruvbox` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-gruvbox-material-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-kanagawa` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-lunar` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-nord-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-nord-light` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-purple` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-rosepine` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-samurai` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-tokyo-night` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dribbblish-white` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `dueel-gruvbox` | dark | [Dueel/dotfiles](https://github.com/Dueel/dotfiles) |
+| `ember-base` | dark | [Expir3d/spotify-ember-theme](https://github.com/Expir3d/spotify-ember-theme) |
+| `ember-inferno` | dark | [Expir3d/spotify-ember-theme](https://github.com/Expir3d/spotify-ember-theme) |
+| `emoriot-bruise` | dark | [hoshischaam/spicetify-emoriot](https://github.com/hoshischaam/spicetify-emoriot) |
+| `emoriot-riot` | dark | [hoshischaam/spicetify-emoriot](https://github.com/hoshischaam/spicetify-emoriot) |
+| `expressify-impulse` | dark | [Filiann-n/Expressify](https://github.com/Filiann-n/Expressify) |
+| `extensions-studio` | dark | [LostMorality/spicetify-extensions](https://github.com/LostMorality/spicetify-extensions) |
+| `flow-green` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `flow-ocean` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `flow-pink` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `flow-silver` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `flow-violet` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `fluent-comfy` | dark | [williamckha/spicetify-fluent](https://github.com/williamckha/spicetify-fluent) |
+| `fluent-dracula` | dark | [williamckha/spicetify-fluent](https://github.com/williamckha/spicetify-fluent) |
+| `fluent-light` | light | [williamckha/spicetify-fluent](https://github.com/williamckha/spicetify-fluent) |
+| `friteka2-aurora` | dark | [friteka2/spicetify-glass-themes](https://github.com/friteka2/spicetify-glass-themes) |
+| `friteka2-emerald` | dark | [friteka2/spicetify-glass-themes](https://github.com/friteka2/spicetify-glass-themes) |
+| `friteka2-glass` | dark | [friteka2/spicetify-glass-themes](https://github.com/friteka2/spicetify-glass-themes) |
+| `frosted-glass-dark` | dark | [ElGhamryy/spotify-frosted-glass-theme](https://github.com/ElGhamryy/spotify-frosted-glass-theme) |
+| `frosted-glass-graphite` | dark | [ElGhamryy/spotify-frosted-glass-theme](https://github.com/ElGhamryy/spotify-frosted-glass-theme) |
+| `frosted-glass-light` | light | [ElGhamryy/spotify-frosted-glass-theme](https://github.com/ElGhamryy/spotify-frosted-glass-theme) |
+| `frostlightv2-ember` | dark | [flasnutt/FrostlightV2](https://github.com/flasnutt/FrostlightV2) |
+| `frostlightv2-frost` | dark | [flasnutt/FrostlightV2](https://github.com/flasnutt/FrostlightV2) |
+| `frosty-night` | dark | [ShadowCanvas814/Frosty-Night](https://github.com/ShadowCanvas814/Frosty-Night) |
+| `ghost-dark` | dark | [RazerGhost/spicetify-ghost](https://github.com/RazerGhost/spicetify-ghost) |
+| `ghost-oled` | dark | [RazerGhost/spicetify-ghost](https://github.com/RazerGhost/spicetify-ghost) |
+| `githubify-dark` | dark | [hamzaamry/spicetify-githubify](https://github.com/hamzaamry/spicetify-githubify) |
+| `githubify-dimmed` | dark | [hamzaamry/spicetify-githubify](https://github.com/hamzaamry/spicetify-githubify) |
+| `githubify-high-contrast` | dark | [hamzaamry/spicetify-githubify](https://github.com/hamzaamry/spicetify-githubify) |
+| `githubify-light` | light | [hamzaamry/spicetify-githubify](https://github.com/hamzaamry/spicetify-githubify) |
+| `glass` | dark | [epxii/glass-theme](https://github.com/epxii/glass-theme) |
+| `glass-flood` | dark | [Biilow/spicetify-glass-flood](https://github.com/Biilow/spicetify-glass-flood) |
+| `glass-palette` | dark | [matthewwoolley4/glass-palette](https://github.com/matthewwoolley4/glass-palette) |
+| `glasswork` | dark | [brandons/glasswork](https://github.com/brandons/glasswork) |
+| `glassy` | dark | [blavkice/spicetify-glassy](https://github.com/blavkice/spicetify-glassy) |
+| `graphite` | dark | [negahs420/graphite-spicetify-theme](https://github.com/negahs420/graphite-spicetify-theme) |
+| `graphite-dawn` | dark | [negahs420/graphite-spicetify-theme](https://github.com/negahs420/graphite-spicetify-theme) |
+| `graphite-frost` | dark | [negahs420/graphite-spicetify-theme](https://github.com/negahs420/graphite-spicetify-theme) |
+| `harmonie-dark` | dark | [Kehazy/Harmonie](https://github.com/Kehazy/Harmonie) |
+| `harmonie-dark-blue` | dark | [Kehazy/Harmonie](https://github.com/Kehazy/Harmonie) |
+| `harmonie-dark-green` | dark | [Kehazy/Harmonie](https://github.com/Kehazy/Harmonie) |
+| `harmonie-dark-orange` | dark | [Kehazy/Harmonie](https://github.com/Kehazy/Harmonie) |
+| `harmonie-dark-violet` | dark | [Kehazy/Harmonie](https://github.com/Kehazy/Harmonie) |
+| `harmonie-light` | light | [Kehazy/Harmonie](https://github.com/Kehazy/Harmonie) |
+| `harmonie-light-blue` | light | [Kehazy/Harmonie](https://github.com/Kehazy/Harmonie) |
+| `harmonie-light-green` | light | [Kehazy/Harmonie](https://github.com/Kehazy/Harmonie) |
+| `harmonie-light-orange` | light | [Kehazy/Harmonie](https://github.com/Kehazy/Harmonie) |
+| `harmonie-light-violet` | light | [Kehazy/Harmonie](https://github.com/Kehazy/Harmonie) |
+| `ios-glass-liquid` | dark | [martimfm1/iOSLiquidGlass](https://github.com/martimfm1/iOSLiquidGlass) |
+| `iris-cherry` | light | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-coffee` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-crimson` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-default` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-dracula` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-everforest` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-lilac` | light | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-malachite` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-matcha` | light | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-midnight` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-mint` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-monochrome` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-nord` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-peach` | light | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-plum` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-retro` | light | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `iris-vaporwave` | dark | [rian12142421/iris-theme](https://github.com/rian12142421/iris-theme) |
+| `israel-base` | dark | [pitxyqq/spicetify-israel-theme](https://github.com/pitxyqq/spicetify-israel-theme) |
+| `israel-carmel` | dark | [pitxyqq/spicetify-israel-theme](https://github.com/pitxyqq/spicetify-israel-theme) |
+| `israel-gold` | dark | [pitxyqq/spicetify-israel-theme](https://github.com/pitxyqq/spicetify-israel-theme) |
+| `israel-ivory` | dark | [pitxyqq/spicetify-israel-theme](https://github.com/pitxyqq/spicetify-israel-theme) |
+| `israel-kinneret` | dark | [pitxyqq/spicetify-israel-theme](https://github.com/pitxyqq/spicetify-israel-theme) |
+| `jazz-spicefy-club` | dark | [maccione2006/Jazz-Spicefy](https://github.com/maccione2006/Jazz-Spicefy) |
+| `justify-grey` | dark | [ch1kulya/justify](https://github.com/ch1kulya/justify) |
+| `koldify-glass` | dark | [vicentef18/spicetify-koldify](https://github.com/vicentef18/spicetify-koldify) |
+| `kpop` | dark | [Chrisss666/kpop-theme](https://github.com/Chrisss666/kpop-theme) |
+| `liquid-glass-aurora` | dark | [tugoverx/liquid-glass-spicetify](https://github.com/tugoverx/liquid-glass-spicetify) |
+| `liquid-glass-mercury` | dark | [tugoverx/liquid-glass-spicetify](https://github.com/tugoverx/liquid-glass-spicetify) |
+| `liquid-glass-molten` | dark | [tugoverx/liquid-glass-spicetify](https://github.com/tugoverx/liquid-glass-spicetify) |
+| `liquid-glass-obsidian` | dark | [tugoverx/liquid-glass-spicetify](https://github.com/tugoverx/liquid-glass-spicetify) |
+| `liquid-glass-rose` | dark | [tugoverx/liquid-glass-spicetify](https://github.com/tugoverx/liquid-glass-spicetify) |
+| `liquid-glass-titanium` | dark | [tugoverx/liquid-glass-spicetify](https://github.com/tugoverx/liquid-glass-spicetify) |
+| `liquid-glass-ultraviolet` | dark | [tugoverx/liquid-glass-spicetify](https://github.com/tugoverx/liquid-glass-spicetify) |
+| `liquidglass-blue` | dark | [k1lyannn/spicetify-liquidglass](https://github.com/k1lyannn/spicetify-liquidglass) |
+| `liquidglass-dark` | dark | [k1lyannn/spicetify-liquidglass](https://github.com/k1lyannn/spicetify-liquidglass) |
+| `local-vault-dark` | dark | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-dark-blue` | dark | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-dark-green` | dark | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-dark-indigo` | dark | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-dark-orange` | dark | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-dark-pink` | dark | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-dark-purple` | dark | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-dark-teal` | dark | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-light` | light | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-light-blue` | light | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-light-green` | light | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-light-indigo` | light | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-light-orange` | light | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-light-pink` | light | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-light-purple` | light | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `local-vault-light-teal` | light | [mujtaba-jpj/spicetify-local-vault-liquid-glass](https://github.com/mujtaba-jpj/spicetify-local-vault-liquid-glass) |
+| `lucid-glass` | dark | [expires0n/spicetify-lucid-glass](https://github.com/expires0n/spicetify-lucid-glass) |
+| `lushy` | dark | [anthonyf2312/lushy](https://github.com/anthonyf2312/lushy) |
+| `m3-vibrant-atom-one-dark` | dark | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-atom-one-light` | light | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-expressive-dark` | dark | [IronFingers/M3-Vibrant-Expressive](https://github.com/IronFingers/M3-Vibrant-Expressive) |
+| `m3-vibrant-github-dark` | dark | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-github-light` | light | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-green-dark` | dark | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-green-light` | light | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-navy-dark` | dark | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-navy-light` | light | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-pumpkin-dark` | dark | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-pumpkin-light` | light | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-rose-dark` | dark | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-rose-light` | light | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-sepia-dark` | dark | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `m3-vibrant-sepia-light` | light | [luoshenshi/M3-Vibrant](https://github.com/luoshenshi/M3-Vibrant) |
+| `matte` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `matte-gray` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `matte-gray-dark1` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `matte-gray-dark2` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `matte-gray-dark3` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `matte-gray-light` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `matte-periwinkle` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `matte-periwinkle-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `matte-porcelain` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `matte-rose-pine-moon` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `mcloud` | dark | [mcloudHQ/mcloud](https://github.com/mcloudHQ/mcloud) |
+| `melange-dark` | dark | [whonoahexe/melange](https://github.com/whonoahexe/melange) |
+| `melange-light` | light | [whonoahexe/melange](https://github.com/whonoahexe/melange) |
+| `mirage` | dark | [Passimoritz/spicetify-mirage](https://github.com/Passimoritz/spicetify-mirage) |
+| `mirage-abyss` | dark | [Passimoritz/spicetify-mirage](https://github.com/Passimoritz/spicetify-mirage) |
+| `mirage-ember` | dark | [Passimoritz/spicetify-mirage](https://github.com/Passimoritz/spicetify-mirage) |
+| `mirage-obsidian` | dark | [Passimoritz/spicetify-mirage](https://github.com/Passimoritz/spicetify-mirage) |
+| `mirage-pearl` | light | [Passimoritz/spicetify-mirage](https://github.com/Passimoritz/spicetify-mirage) |
+| `mirage-sakura` | dark | [Passimoritz/spicetify-mirage](https://github.com/Passimoritz/spicetify-mirage) |
+| `mobile-m3-base` | dark | [Shion6491/SpicetifyMobile-M3-vibrant](https://github.com/Shion6491/SpicetifyMobile-M3-vibrant) |
+| `mobile-m3-light` | light | [Shion6491/SpicetifyMobile-M3-vibrant](https://github.com/Shion6491/SpicetifyMobile-M3-vibrant) |
+| `mobile-m3-nord` | light | [Shion6491/SpicetifyMobile-M3-vibrant](https://github.com/Shion6491/SpicetifyMobile-M3-vibrant) |
+| `modern-gamer` | dark | [ItsBillyBruhh/ModernGamer](https://github.com/ItsBillyBruhh/ModernGamer) |
+| `nebula` | dark | [nytrek/spicetify-nebula](https://github.com/nytrek/spicetify-nebula) |
+| `neon` | dark | [irandsj/spicetify-neon](https://github.com/irandsj/spicetify-neon) |
+| `neon-vfd` | dark | [pdrccx/spicetify-neon-vfd](https://github.com/pdrccx/spicetify-neon-vfd) |
+| `nightlight` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `norahud-amber` | dark | [AaditPani-RVU/NoraHUD](https://github.com/AaditPani-RVU/NoraHUD) |
+| `norahud-crimson` | dark | [AaditPani-RVU/NoraHUD](https://github.com/AaditPani-RVU/NoraHUD) |
+| `norahud-cyan` | dark | [AaditPani-RVU/NoraHUD](https://github.com/AaditPani-RVU/NoraHUD) |
+| `norahud-phosphor` | dark | [AaditPani-RVU/NoraHUD](https://github.com/AaditPani-RVU/NoraHUD) |
+| `nord-spotify` | dark | [Tetrax-10/Nord-Spotify](https://github.com/Tetrax-10/Nord-Spotify) |
+| `not-retroblur-blue` | dark | [Rubutter/notRetroblur](https://github.com/Rubutter/notRetroblur) |
+| `not-retroblur-current` | dark | [Rubutter/notRetroblur](https://github.com/Rubutter/notRetroblur) |
+| `not-retroblur-green` | dark | [Rubutter/notRetroblur](https://github.com/Rubutter/notRetroblur) |
+| `not-retroblur-orange` | dark | [Rubutter/notRetroblur](https://github.com/Rubutter/notRetroblur) |
+| `not-retroblur-yellow` | dark | [Rubutter/notRetroblur](https://github.com/Rubutter/notRetroblur) |
+| `obsidian` | dark | [makkiattooo/obsidian-spicetify](https://github.com/makkiattooo/obsidian-spicetify) |
+| `obsidian-amoled` | dark | [makkiattooo/obsidian-spicetify](https://github.com/makkiattooo/obsidian-spicetify) |
+| `obsidian-arctic` | light | [makkiattooo/obsidian-spicetify](https://github.com/makkiattooo/obsidian-spicetify) |
+| `obsidian-aurora` | dark | [makkiattooo/obsidian-spicetify](https://github.com/makkiattooo/obsidian-spicetify) |
+| `obsidian-graphite` | dark | [makkiattooo/obsidian-spicetify](https://github.com/makkiattooo/obsidian-spicetify) |
+| `obsidian-midnight` | dark | [makkiattooo/obsidian-spicetify](https://github.com/makkiattooo/obsidian-spicetify) |
+| `obsidian-tokyo-night` | dark | [makkiattooo/obsidian-spicetify](https://github.com/makkiattooo/obsidian-spicetify) |
+| `omni` | dark | [getomni/spicetify](https://github.com/getomni/spicetify) |
+| `onepunch-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `onepunch-legacy` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `onepunch-light` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `persona3-darkhour` | dark | [Mr-Jamilo/persona3-spicetify](https://github.com/Mr-Jamilo/persona3-spicetify) |
+| `pic-studio-amber` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-black` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-bliss` | light | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-classic` | light | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-cyan` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-dark-blue` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-heaven` | light | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-inferno` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-lime` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-night` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-noche` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-pink` | light | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-pink-blue` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-pink-green` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-purple` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-purple-yellow` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-red` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-sunset` | dark | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-teal` | light | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pic-studio-white` | light | [SrPictus/Pic-studio](https://github.com/SrPictus/Pic-studio) |
+| `pink-spring` | light | [joycecler/pink-spring](https://github.com/joycecler/pink-spring) |
+| `pink-void-p1nk-v01d` | dark | [nulli3/spicetify-pink-void](https://github.com/nulli3/spicetify-pink-void) |
+| `pink-void-p1nk-v01d-deeper` | dark | [nulli3/spicetify-pink-void](https://github.com/nulli3/spicetify-pink-void) |
+| `pioneervfd` | dark | [adainstarks/PioneerVFD](https://github.com/adainstarks/PioneerVFD) |
+| `pocket-blue` | dark | [AroLucy/Pocket](https://github.com/AroLucy/Pocket) |
+| `pocket-green` | dark | [AroLucy/Pocket](https://github.com/AroLucy/Pocket) |
+| `pocket-pink` | dark | [AroLucy/Pocket](https://github.com/AroLucy/Pocket) |
+| `pocket-purple` | dark | [AroLucy/Pocket](https://github.com/AroLucy/Pocket) |
+| `pocket-red` | dark | [AroLucy/Pocket](https://github.com/AroLucy/Pocket) |
+| `pocket-yellow` | dark | [AroLucy/Pocket](https://github.com/AroLucy/Pocket) |
+| `portal-137` | dark | [willmakesrandomshit/Portal-137](https://github.com/willmakesrandomshit/Portal-137) |
+| `portal-137-citadel` | dark | [willmakesrandomshit/Portal-137](https://github.com/willmakesrandomshit/Portal-137) |
+| `purplify` | dark | [IsItKz/purplify-theme](https://github.com/IsItKz/purplify-theme) |
+| `redesign` | light | [yutakobayashidev/spotify-redesign](https://github.com/yutakobayashidev/spotify-redesign) |
+| `retreon-ziro` | dark | [elizabeth-c-chen/retreon-ziro](https://github.com/elizabeth-c-chen/retreon-ziro) |
+| `retroblur-dream` | dark | [Motschen/Retroblur](https://github.com/Motschen/Retroblur) |
+| `retroblur-lush` | dark | [Motschen/Retroblur](https://github.com/Motschen/Retroblur) |
+| `retroblur-mercy` | dark | [Motschen/Retroblur](https://github.com/Motschen/Retroblur) |
+| `retroblur-sun` | dark | [Motschen/Retroblur](https://github.com/Motschen/Retroblur) |
+| `retroblur-sunset` | dark | [Motschen/Retroblur](https://github.com/Motschen/Retroblur) |
+| `retroblur-water` | dark | [Motschen/Retroblur](https://github.com/Motschen/Retroblur) |
+| `retrograde-classic` | dark | [skeptical08/Retrograde](https://github.com/skeptical08/Retrograde) |
+| `rhythia` | dark | [nukedrust-pixel/Rhythia](https://github.com/nukedrust-pixel/Rhythia) |
+| `sago-thema` | dark | [q1w1z1/Sago-Thema](https://github.com/q1w1z1/Sago-Thema) |
+| `saturn-europa` | dark | [makaka393/spicetify-saturn](https://github.com/makaka393/spicetify-saturn) |
+| `saturn-mars` | dark | [makaka393/spicetify-saturn](https://github.com/makaka393/spicetify-saturn) |
+| `saturn-moon` | dark | [makaka393/spicetify-saturn](https://github.com/makaka393/spicetify-saturn) |
+| `saturn-neptune` | dark | [makaka393/spicetify-saturn](https://github.com/makaka393/spicetify-saturn) |
+| `saturn-titan` | dark | [makaka393/spicetify-saturn](https://github.com/makaka393/spicetify-saturn) |
+| `saturn-venus` | dark | [makaka393/spicetify-saturn](https://github.com/makaka393/spicetify-saturn) |
+| `seal-tify` | dark | [SealStudioIguess/SealTify](https://github.com/SealStudioIguess/SealTify) |
+| `sequoia-monochrome-dark` | dark | [Sequoia-Theme/spicetify](https://github.com/Sequoia-Theme/spicetify) |
+| `sequoia-monochrome-light` | dark | [Sequoia-Theme/spicetify](https://github.com/Sequoia-Theme/spicetify) |
+| `sequoia-moonlight-dark` | dark | [Sequoia-Theme/spicetify](https://github.com/Sequoia-Theme/spicetify) |
+| `sequoia-moonlight-light` | dark | [Sequoia-Theme/spicetify](https://github.com/Sequoia-Theme/spicetify) |
+| `sequoia-retro-dark` | dark | [Sequoia-Theme/spicetify](https://github.com/Sequoia-Theme/spicetify) |
+| `sequoia-retro-light` | dark | [Sequoia-Theme/spicetify](https://github.com/Sequoia-Theme/spicetify) |
+| `serenade-ember` | dark | [kailingma/spicetify-serenade](https://github.com/kailingma/spicetify-serenade) |
+| `serenade-tide` | dark | [kailingma/spicetify-serenade](https://github.com/kailingma/spicetify-serenade) |
+| `serendipity-midnight` | dark | [Serendipity-Theme/spicetify](https://github.com/Serendipity-Theme/spicetify) |
+| `serendipity-morning` | dark | [Serendipity-Theme/spicetify](https://github.com/Serendipity-Theme/spicetify) |
+| `serendipity-sunset` | dark | [Serendipity-Theme/spicetify](https://github.com/Serendipity-Theme/spicetify) |
+| `shadex` | dark | [sanoojes/Spicetify-ShadeX](https://github.com/sanoojes/Spicetify-ShadeX) |
+| `shark-blue` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-ayu-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-blade-runner` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-catppuccin` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-cherry` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-coral` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-deep` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-deeper` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-dracula` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-eldritch` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-elementary` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-futura` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-greener` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-nord` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-psycho` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-rose-pine` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-tokyo-night` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-ultra-black` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-vanta-black` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `sleek-wealthy` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `spfxt` | dark | [EDAKZIN/SPFxT](https://github.com/EDAKZIN/SPFxT) |
+| `spotneotify-blue` | dark | [0lswitcher/spotneotify](https://github.com/0lswitcher/spotneotify) |
+| `spotneotify-catppuccin-mocha` | dark | [0lswitcher/spotneotify](https://github.com/0lswitcher/spotneotify) |
+| `spotneotify-pink-purp` | dark | [0lswitcher/spotneotify](https://github.com/0lswitcher/spotneotify) |
+| `spotneotify-warm` | dark | [0lswitcher/spotneotify](https://github.com/0lswitcher/spotneotify) |
+| `spotui-dracula` | dark | [SouRyan/SpoTUI-By-SouRyan](https://github.com/SouRyan/SpoTUI-By-SouRyan) |
+| `spotui-gruvbox` | dark | [SouRyan/SpoTUI-By-SouRyan](https://github.com/SouRyan/SpoTUI-By-SouRyan) |
+| `spotui-matrix` | dark | [SouRyan/SpoTUI-By-SouRyan](https://github.com/SouRyan/SpoTUI-By-SouRyan) |
+| `spotui-mono` | dark | [SouRyan/SpoTUI-By-SouRyan](https://github.com/SouRyan/SpoTUI-By-SouRyan) |
+| `spotui-nord` | dark | [SouRyan/SpoTUI-By-SouRyan](https://github.com/SouRyan/SpoTUI-By-SouRyan) |
+| `spotui-skens` | dark | [SouRyan/SpoTUI-By-SouRyan](https://github.com/SouRyan/SpoTUI-By-SouRyan) |
+| `starry-night-base` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `starry-night-cotton-candy` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `starry-night-forest` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `starry-night-galaxy` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `starry-night-orange` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `starry-night-sky` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `starry-night-sunrise` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `starry-night-vibrant-base` | dark | [ElPioterro/StarryNightVibrant](https://github.com/ElPioterro/StarryNightVibrant) |
+| `steam-diesel-brass` | dark | [mr-docuforge/SteamDiesel_Theme](https://github.com/mr-docuforge/SteamDiesel_Theme) |
+| `steam-diesel-rust-patina` | dark | [mr-docuforge/SteamDiesel_Theme](https://github.com/mr-docuforge/SteamDiesel_Theme) |
+| `system24` | dark | [OkilSaber/system24-spicetify](https://github.com/OkilSaber/system24-spicetify) |
+| `system24-bloodmoon` | dark | [OkilSaber/system24-spicetify](https://github.com/OkilSaber/system24-spicetify) |
+| `terminal` | dark | [jesuisban22-code/spicetify-terminal](https://github.com/jesuisban22-code/spicetify-terminal) |
+| `termspot-arctic` | dark | [fdeox/termspot](https://github.com/fdeox/termspot) |
+| `termspot-bios` | dark | [fdeox/termspot](https://github.com/fdeox/termspot) |
+| `termspot-bloodmoon` | dark | [fdeox/termspot](https://github.com/fdeox/termspot) |
+| `termspot-fdeox` | dark | [fdeox/termspot](https://github.com/fdeox/termspot) |
+| `termspot-fdeox-amber` | dark | [fdeox/termspot](https://github.com/fdeox/termspot) |
+| `termspot-gold` | dark | [fdeox/termspot](https://github.com/fdeox/termspot) |
+| `termspot-matrix` | dark | [fdeox/termspot](https://github.com/fdeox/termspot) |
+| `termspot-paper` | light | [fdeox/termspot](https://github.com/fdeox/termspot) |
+| `termspot-synthwave` | dark | [fdeox/termspot](https://github.com/fdeox/termspot) |
+| `termspot-ultraviolet` | dark | [fdeox/termspot](https://github.com/fdeox/termspot) |
+| `text-blood-moon` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-catppuccin-frappe` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-catppuccin-latte` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-catppuccin-macchiato` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-catppuccin-mocha` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-dracula` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-everforest-dark-hard` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-everforest-dark-medium` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-everforest-dark-soft` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-flexoki-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-flexoki-light` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-forest-green` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-gruvbox` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-gruvbox-hard` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-kanagawa` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-nord` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-rigel` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-rose-pine` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-rose-pine-dawn` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-rose-pine-moon` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-solarized` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-spicetify` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-spotify` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-tokyo-night` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `text-tokyo-night-storm` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `throwback-spotify-spice` | dark | [bluedrift/Spicetify-Throwback](https://github.com/bluedrift/Spicetify-Throwback) |
+| `ttyfy-amber` | dark | [sjdsjadjajdjsa/ttyfy-theme](https://github.com/sjdsjadjajdjsa/ttyfy-theme) |
+| `ttyfy-christmas` | dark | [sjdsjadjajdjsa/ttyfy-theme](https://github.com/sjdsjadjajdjsa/ttyfy-theme) |
+| `ttyfy-green` | dark | [sjdsjadjajdjsa/ttyfy-theme](https://github.com/sjdsjadjajdjsa/ttyfy-theme) |
+| `ttyfy-solarized` | dark | [sjdsjadjajdjsa/ttyfy-theme](https://github.com/sjdsjadjajdjsa/ttyfy-theme) |
+| `ttyfy-white` | dark | [sjdsjadjajdjsa/ttyfy-theme](https://github.com/sjdsjadjajdjsa/ttyfy-theme) |
+| `turntable` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ultraclean-ambar` | dark | [AlejandroPD05/spicetify-ultraclean](https://github.com/AlejandroPD05/spicetify-ultraclean) |
+| `ultraclean-bosque` | dark | [AlejandroPD05/spicetify-ultraclean](https://github.com/AlejandroPD05/spicetify-ultraclean) |
+| `ultraclean-claro` | light | [AlejandroPD05/spicetify-ultraclean](https://github.com/AlejandroPD05/spicetify-ultraclean) |
+| `ultraclean-grafito` | dark | [AlejandroPD05/spicetify-ultraclean](https://github.com/AlejandroPD05/spicetify-ultraclean) |
+| `ultraclean-lavanda` | dark | [AlejandroPD05/spicetify-ultraclean](https://github.com/AlejandroPD05/spicetify-ultraclean) |
+| `ultraclean-medianoche` | dark | [AlejandroPD05/spicetify-ultraclean](https://github.com/AlejandroPD05/spicetify-ultraclean) |
+| `ultraclean-oscuro` | dark | [AlejandroPD05/spicetify-ultraclean](https://github.com/AlejandroPD05/spicetify-ultraclean) |
+| `ultraclean-papel` | light | [AlejandroPD05/spicetify-ultraclean](https://github.com/AlejandroPD05/spicetify-ultraclean) |
+| `ultraclean-pizarra` | dark | [AlejandroPD05/spicetify-ultraclean](https://github.com/AlejandroPD05/spicetify-ultraclean) |
+| `ultraclean-vino` | dark | [AlejandroPD05/spicetify-ultraclean](https://github.com/AlejandroPD05/spicetify-ultraclean) |
+| `velours` | dark | [Beerus57/spicetify-velours](https://github.com/Beerus57/spicetify-velours) |
+| `viruzz` | dark | [xBoredx/Spicetify-Viruzz](https://github.com/xBoredx/Spicetify-Viruzz) |
+| `void` | dark | [VoidCrowned/spicetify-theme-the-void](https://github.com/VoidCrowned/spicetify-theme-the-void) |
+| `warm-emptiness` | dark | [lightningkoala/warm-emptiness](https://github.com/lightningkoala/warm-emptiness) |
+| `winamp-classic` | dark | [afonsoamaro/spicetify-winamp-classic](https://github.com/afonsoamaro/spicetify-winamp-classic) |
+| `windows95` | light | [RichardMathews/spicetify-windows95](https://github.com/RichardMathews/spicetify-windows95) |
+| `winter-halloween` | dark | [S0D1UM666/spicetify-winter-theme](https://github.com/S0D1UM666/spicetify-winter-theme) |
+| `ziro-blue-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-blue-light` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-gray-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-gray-light` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-green-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-green-light` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-orange-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-orange-light` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-purple-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-purple-light` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-red-dark` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-red-light` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-rose-pine` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-rose-pine-dawn` | light | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-rose-pine-moon` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
+| `ziro-tokyo-night` | dark | [spicetify/spicetify-themes](https://github.com/spicetify/spicetify-themes) |
